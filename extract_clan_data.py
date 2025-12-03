@@ -25,6 +25,13 @@ data = response.json()
 members = data['memberList']
 
 df = pd.DataFrame(members)
+
+# Flatten nested columns
+df['league_name'] = df['league'].apply(lambda x: x.get('name') if isinstance(x, dict) else None)
+df['league_tier_name'] = df['leagueTier'].apply(lambda x: x.get('name') if isinstance(x, dict) else None)
+
+df = df.drop(columns=['league', 'leagueTier', 'playerHouse', 'builderBaseLeague'])
+
 df.to_csv('raw_clan_members.csv', index=False)
 
 print(f"Extracted {len(df)} members to raw_clan_members.csv")

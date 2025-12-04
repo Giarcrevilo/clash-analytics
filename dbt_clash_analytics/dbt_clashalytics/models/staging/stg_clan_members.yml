@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: stg_clan_members
+    description: Staging model for clan members with standardized columns
+    columns:
+      - name: player_tag
+        description: Unique player identifier
+        data_tests:
+          - not_null
+          - unique
+
+      - name: player_name
+        description: Player display name
+        data_tests:
+          - not_null
+
+      - name: home_village_trophy_count
+        description: Current trophy count
+        data_tests:
+          - not_null

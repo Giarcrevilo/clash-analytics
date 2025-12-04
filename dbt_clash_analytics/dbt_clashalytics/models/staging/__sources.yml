@@ -1,0 +1,8 @@
+version: 2
+sources:
+  - name: clash
+    database: clash-a-lytics
+    schema: clash_analytics
+    tables:
+      - name: raw_clan_members
+        description: Raw clan member data from the Clash of Clans API .../V1/clans

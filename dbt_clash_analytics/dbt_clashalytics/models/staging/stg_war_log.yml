@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_war_log
+    description: Staged waar log with calculated missed attacks metric
+    columns:
+      - name: war_end_date
+        description: When the war ended (UTC)
+        data_tests:
+          - not_null
+
+      - name: clan_missed_attacks
+        description: Number of attacks the clan failed to use
+        data_tests:
+          - not_null

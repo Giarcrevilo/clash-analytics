@@ -6,3 +6,17 @@ sources:
     tables:
       - name: raw_clan_members
         description: Raw clan member data from the Clash of Clans API .../V1/clans
+      
+      - name: raw_war_log
+        description: Historical clan war results from Clash of Clans API
+        columns:
+          - name: war_end_date
+            description: When the war ended (UTC)
+            data_tests:
+              - not_null
+          - name: team_size
+            description: Number of players in the war (between 15 and 50, in increments of five)
+            data_tests:
+              - not_null
+          - name: result
+            description: War outcome (win, loss, draw, or NULL for incomplete data)

@@ -9,7 +9,7 @@ load_dotenv()
 
 # Load keys and info
 API_KEY = os.getenv('COC_API_KEY')
-CLAN_TAG = '%2388R9CV9' #Clan tag for me
+CLAN_TAG = '%CLAN_REDACTED' #Clan tag for me
 
 # Request data from Supercell
 response = requests.get(

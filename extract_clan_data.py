@@ -8,17 +8,25 @@ load_dotenv()
 
 # Load keys and info
 API_KEY = os.getenv('COC_API_KEY')
-CLAN_TAG = '%CLAN_REDACTED' #Clan tag for me
+CLAN_TAG = os.getenv('CLAN_TAG')
 
 # Request data from Supercell
-response = requests.get(
+try:
+    response = requests.get(
         f'https://api.clashofclans.com/v1/clans/{CLAN_TAG}',
-        headers={'Authorization': f'Bearer {API_KEY}'}
-)
-
-if response.status_code != 200:
-    print(f"Error: {response.status_code}")
-    print(response.json())
+        headers={'Authorization': f'Bearer {API_KEY}'},
+        timeout=4
+    )
+    response.raise_for_status()
+except requests.exceptions.Timeout:
+    print("Request timed out")
+    exit(1)
+except requests.exceptions.HTTPError as e:
+    print(f"HTTP error: {e.response.status_code}")
+    print(e.response.json())
+    exit(1)
+except requests.exceptions.RequestException as e:
+    print(f"Request failed: {e}")
     exit(1)
 
 data = response.json()

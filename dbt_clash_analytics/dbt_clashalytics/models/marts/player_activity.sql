@@ -25,7 +25,7 @@ final as (
 		when player_role = 'leader' then 1
 		when player_role = 'coleader' then 2
 		when player_role = 'admin' then 3
-		when player_role = 'membner' then 4
+		when player_role = 'member' then 4
 		end as role_rank
 
 	from clan_members
